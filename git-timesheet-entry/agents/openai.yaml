@@ -1,0 +1,4 @@
+interface:
+  display_name: "Git Timesheet Entry"
+  short_description: "Create a dated timesheet summary from git commits"
+  default_prompt: "Use $git-timesheet-entry to list full commit messages for 2026-02-10 and draft one imperative timesheet entry under 80 words."
