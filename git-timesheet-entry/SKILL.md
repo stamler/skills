@@ -8,11 +8,12 @@ description: Generate a daily timesheet entry from git history. Use when asked t
 ## Workflow
 
 1. Require a target date in `YYYY-MM-DD` format and an optional repository path.
-2. Run `scripts/list_commit_messages_by_date.sh <date> [repo-path]` to collect commits for that date in chronological order.
-3. Use the complete commit messages internally and do not print or expose them in output.
-4. Write one timesheet entry of 80 words or fewer in imperative style and prose form (no bullet list).
-5. Preserve work progression by summarizing in the same order as the commits.
-6. If no commits are returned, state that no commits were found and do not invent work.
+2. Prefer running `~/.codex/skills/git-timesheet-entry/scripts/list_commit_messages_by_date.sh <date> [repo-path]` (preferred global skill path).
+3. If unavailable, fallback to `scripts/list_commit_messages_by_date.sh <date> [repo-path]` in the target repository.
+4. Use the complete commit messages internally and do not print or expose them in output.
+5. Write one timesheet entry of 80 words or fewer in imperative style and prose form (no bullet list).
+6. Preserve work progression by summarizing in the same order as the commits.
+7. If no commits are returned, state that no commits were found and do not invent work.
 
 ## Output Format
 
