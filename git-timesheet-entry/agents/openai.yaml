@@ -1,4 +1,4 @@
 interface:
   display_name: "Git Timesheet Entry"
-  short_description: "Create a dated timesheet summary from git commits"
-  default_prompt: "Use $git-timesheet-entry to draft one imperative timesheet entry under 80 words for 2026-02-10 using that day’s commit history, and output only the final entry."
+  short_description: "Create a dated timesheet summary from git commits, Outlook, and Teams"
+  default_prompt: "Use $git-timesheet-entry to draft one imperative timesheet entry under 80 words for 2026-02-10 using that day’s commit history and the Outlook and Teams messages I sent, and output only the final entry."

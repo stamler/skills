@@ -1,6 +1,6 @@
 ---
 name: git-timesheet-entry
-description: Generate a daily timesheet entry from git history. Use when asked to create a timesheet summary for a specific date by reading complete commit messages from midnight to 11:59pm for that date, then writing one imperative, prose-style summary no longer than 80 words in chronological commit order.
+description: Generate a daily timesheet entry from git history plus the user's sent Outlook email and Teams messages. Use when asked to create a timesheet summary for a specific date by reading complete commit messages and the messages the user sent from midnight to 11:59pm local time on that date, then writing one imperative, prose-style summary no longer than 80 words in chronological order.
 ---
 
 # Git Timesheet Entry
@@ -8,12 +8,22 @@ description: Generate a daily timesheet entry from git history. Use when asked t
 ## Workflow
 
 1. Require a target date in `YYYY-MM-DD` format and an optional repository path.
-2. Prefer running `~/.codex/skills/git-timesheet-entry/scripts/list_commit_messages_by_date.sh <date> [repo-path]` (preferred global skill path).
-3. If unavailable, fallback to `scripts/list_commit_messages_by_date.sh <date> [repo-path]` in the target repository.
-4. Use the complete commit messages internally and do not print or expose them in output.
-5. Write one timesheet entry of 80 words or fewer in imperative style and prose form (no bullet list).
-6. Preserve work progression by summarizing in the same order as the commits.
-7. If no commits are returned, state that no commits were found and do not invent work.
+2. Collect commits by running `scripts/list_commit_messages_by_date.sh <date> [repo-path]` from this skill's folder (the folder holding this `SKILL.md`, e.g. `~/.claude/skills/git-timesheet-entry/` or `~/.codex/skills/git-timesheet-entry/`). If it is unavailable, fall back to `scripts/list_commit_messages_by_date.sh <date> [repo-path]` in the target repository.
+3. Collect Outlook and Teams activity with whatever Microsoft 365 tools are available (see below). If no such tools are available or they fail, say so in one short note after the entry and continue with git only.
+4. Use the complete commit messages and message contents internally and do not print or expose them in output.
+5. Merge commits and messages into one timeline ordered by time, and group related items (a commit and the Teams thread about it) into one piece of work.
+6. Write one timesheet entry of 80 words or fewer in imperative style and prose form (no bullet list).
+7. Preserve work progression by summarizing in the same order as the timeline.
+8. If no commits and no messages are found, state that nothing was found and do not invent work.
+
+## Outlook and Teams
+
+- Identify the signed-in user first (for example `get_me`), so only their own messages are kept.
+- Cover the whole local day, midnight to 11:59pm in the user's time zone. Search results report UTC timestamps; convert them and drop anything outside the local day.
+- Outlook: search the `Sent Items` folder with the date range and no query, paging until all results are read. Read a full email only when its subject does not show what the work was.
+- Teams: search chat and channel messages with query `*`, the user as `sender`, and the date range, paging until all results are read. Read the surrounding chat only when a message makes no sense alone.
+- Count only what the user sent: emails, replies, and Teams messages. Ignore mail and messages they only received, automated notifications, and calendar responses such as "Accepted:" unless the meeting itself is the work.
+- Summarize messages as the work they show (coordinating an archive dry run, helping a colleague set up a tool), never by quoting them or naming private details.
 
 ## Output Format
 
